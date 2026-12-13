@@ -1,4 +1,4 @@
-name: Gradle Wrapper
+name: Generate Gradle Wrapper
 on:
   workflow_dispatch:
     inputs:
@@ -8,7 +8,7 @@ on:
         required: true
 
 jobs:
-  gradle-wrapper:
+  generate-gradle-wrapper:
     runs-on: ubuntu-26.04
     steps:
     - name: Generate wrapper
