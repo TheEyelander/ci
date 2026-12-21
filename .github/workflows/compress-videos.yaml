@@ -21,7 +21,7 @@ jobs:
       - name: Set up FFmpeg
         run: curl -fsSL https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linux64-gpl.tar.xz | tar -xJ -f - --strip-components=2
 
-      - name: Download video
+      - name: Download
         env:
           URL: ${{ matrix.url }}
           COOKIES: ${{ inputs.cookies }}
