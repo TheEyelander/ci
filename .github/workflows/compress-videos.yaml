@@ -25,7 +25,7 @@ jobs:
         env:
           URL: ${{ matrix.url }}
           COOKIES: ${{ inputs.cookies }}
-        run: printf "%s\n" "INPUT=$(curl -fsSLOJ -w %{filename_effective} -b "$COOKIES" -A "Mozilla/5.0 (Linux; Android 11; Redmi Note 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36" "$URL")" >> "$GITHUB_ENV"
+        run: printf "%s\n" "INPUT=$(curl -fsSLOJ -w %{filename_effective} -A "Mozilla/5.0 (Linux; Android 11; Redmi Note 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36" -b "$COOKIES" "$URL")" >> "$GITHUB_ENV"
 
       - name: Compress
         env:
