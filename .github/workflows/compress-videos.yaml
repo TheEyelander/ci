@@ -25,18 +25,18 @@ jobs:
         env:
           URL: ${{ matrix.url }}
           COOKIES: ${{ inputs.cookies }}
-        run: printf "%s\n" "INPUT=$(curl -fsSLOJ -w %{filename_effective} -A "Mozilla/5.0 (Linux; Android 11; Redmi Note 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36" -b "$COOKIES" "$URL")" >> "$GITHUB_ENV"
+        run: printf "%s\n" "FILE=$(curl -fsSLOJ -w %{filename_effective} -A "Mozilla/5.0 (Linux; Android 11; Redmi Note 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36" -b "$COOKIES" "$URL")" >> "$GITHUB_ENV"
 
       - name: Compress
         env:
           MAX_RESOLUTION: ${{ inputs.max-resolution }}
-        run: ./ffmpeg -i "$INPUT" -c:v libx265 -c:a libopus -vf "scale='if(gt(iw, ih), -2, min(iw, $MAX_RESOLUTION)):if(gt(iw, ih), min(ih, $MAX_RESOLUTION), -2)'" -pix_fmt yuv420p10le "$RUNNER_TEMP/$INPUT"
+        run: ./ffmpeg -i "$FILE" -c:v libx265 -c:a libopus -vf "scale='if(gt(iw, ih), -2, min(iw, $MAX_RESOLUTION)):if(gt(iw, ih), min(ih, $MAX_RESOLUTION), -2)'" -pix_fmt yuv420p10le "$RUNNER_TEMP/$FILE"
 
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
           archive: false
-          path: ${{ runner.temp }}/${{ env.INPUT }}
+          path: ${{ runner.temp }}/${{ env.FILE }}
 
   merge-artifacts:
     needs: compress-videos
