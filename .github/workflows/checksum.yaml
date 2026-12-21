@@ -16,6 +16,6 @@ jobs:
           URL: ${{ inputs.url }}
           COOKIES: ${{ inputs.cookies }}
         run: |
-          input="$(curl -fsSLOJ -w %{filename_effective} -b "$COOKIES" "$URL")"
-          printf "%s\n" "$(cksum -a crc32 "$input")" "$(cksum -a md5 "$input")" "$(cksum -a sha1 "$input")" "$(cksum -a sha256 "$input")" "$(cksum -a sha512 "$input")" >> "$GITHUB_STEP_SUMMARY"
+          f="$(curl -fsSLOJ -w %{filename_effective} -b "$COOKIES" "$URL")"
+          printf "%s\n" "$(cksum -a crc32 "$f")" "$(cksum -a md5 "$f")" "$(cksum -a sha1 "$f")" "$(cksum -a sha256 "$f")" "$(cksum -a sha512 "$f")" >> "$GITHUB_STEP_SUMMARY"
           
