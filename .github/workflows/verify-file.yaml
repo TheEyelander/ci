@@ -1,4 +1,4 @@
-name: Checksum
+name: Verify File
 on:
   workflow_dispatch:
     inputs:
@@ -8,10 +8,10 @@ on:
         required: false
 
 jobs:
-  checksum:
+  verify-file:
     runs-on: ubuntu-26.04
     steps:
-      - name: Calculate
+      - name: Verify
         env:
           URL: ${{ inputs.url }}
           COOKIES: ${{ inputs.cookies }}
