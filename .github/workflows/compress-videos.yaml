@@ -25,7 +25,7 @@ jobs:
         run: |
           curl -fsSL https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linux64-gpl.tar.xz | tar -xJ -f - --strip-components=2
 
-          f="$(curl -fsSLOJ -w %{filename_effective} -A "Mozilla/5.0 (Linux; Android 11; Redmi Note 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36" -b "$COOKIES" "$URL")"
+          f="$(curl -fsSLOJ -w %{filename_effective} -A "Mozilla/5.0 (Linux; Android 14; 2312DRA50G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36" -b "$COOKIES" "$URL")"
           printf "%s\n" "INPUT=$f" "OUTPUT=$RUNNER_TEMP/$f" >> "$GITHUB_ENV"
 
       - name: Compress
