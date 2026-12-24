@@ -4,19 +4,15 @@ jobs:
   root-kernel:
     runs-on: ubuntu-26.04
     steps:
-      - name: Setup
+      - name: Set up kernel
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends binutils-aarch64-linux-gnu
-
-          curl -fsSL https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/ndk-release-r22/clang-r399163b1.tar.gz | tar -xz
           curl -fsSL https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/rosemary-r-oss.tar.gz | tar -xz --strip-components 1
-          curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh -s main
-
           sudo ln -s /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5
 
-      - name: Patch
+      - name: Add RKSU
         run: |
+          curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh -s main
+
           sed -i '/SYSCALL_DEFINE3(faccessat/{
           n
           a\
@@ -116,6 +112,11 @@ jobs:
 
       - name: Build
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-aarch64-linux-gnu
+
+          curl -fsSL https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/ndk-release-r22/clang-r399163b1.tar.gz | tar -xz
+
           make CC=bin/clang LD=bin/ld.lld CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
           make -j "$(nproc)" CC=bin/clang LD=bin/ld.lld CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64
 
