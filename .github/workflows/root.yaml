@@ -19,10 +19,9 @@ jobs:
           n
           a\
           #ifdef CONFIG_KSU\
-          \textern int ksu_handle_faccessat(int *dfd, const char __user **filename_user, int *mode, int *flags);\
+          \textern int ksu_handle_faccessat(int*, const char __user**, int*, int*);\
           \tksu_handle_faccessat(&dfd, &filename, &mode, NULL);\
           #endif\
-
           }' fs/open.c
 
           sed -i '/static int do_execveat_common(/{
@@ -33,14 +32,13 @@ jobs:
           a\
           #ifdef CONFIG_KSU\
           \textern bool ksu_execveat_hook __read_mostly;\
-          \textern int ksu_handle_execveat(int *fd, struct filename **filename_ptr, void *argv, void *envp, int *flags);\
-          \textern int ksu_handle_execveat_sucompat(int *fd, struct filename **filename_ptr, void *argv, void *envp, int *flags);\
+          \textern int ksu_handle_execveat(int*, struct filename**, void*, void*, int*);\
+          \textern int ksu_handle_execveat_sucompat(int*, struct filename**, void*, void*, int*);\
           \tif (unlikely(ksu_execveat_hook))\
           \t\tksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);\
           \telse\
           \t\tksu_handle_execveat_sucompat(&fd, &filename, &argv, &envp, &flags);\
           #endif\
-
           }' fs/exec.c
 
           sed -i '/ssize_t vfs_read(/{
@@ -48,11 +46,10 @@ jobs:
           a\
           #ifdef CONFIG_KSU\
           \textern bool ksu_vfs_read_hook __read_mostly;\
-          \textern int ksu_handle_vfs_read(struct file **file_ptr, char __user **buf_ptr, size_t *count_ptr, loff_t **pos);\
+          \textern int ksu_handle_vfs_read(struct file**, char __user**, size_t*, loff_t**);\
           \tif (unlikely(ksu_vfs_read_hook))\
           \t\tksu_handle_vfs_read(&file, &buf, &count, &pos);\
           #endif\
-
           }' fs/read_write.c
 
           sed -i '/int vfs_statx(/{
@@ -60,10 +57,9 @@ jobs:
           n
           a\
           #ifdef CONFIG_KSU\
-          \textern int ksu_handle_stat(int *dfd, const char __user **filename_user, int *flags);\
+          \textern int ksu_handle_stat(int*, const char __user**, int*);\
           \tksu_handle_stat(&dfd, &filename, &flags);\
           #endif\
-
           }' fs/stat.c
 
           sed -i '/void \*devpts_get_priv(/{
@@ -73,7 +69,6 @@ jobs:
           \textern int ksu_handle_devpts(struct inode*);\
           \tksu_handle_devpts(dentry->d_inode);\
           #endif\
-
           }' fs/devpts/inode.c
 
           sed -i '/static inline bool may_mandlock(/{
@@ -88,7 +83,6 @@ jobs:
           static int can_umount(const struct path *path, int flags)\
           {\
           \tstruct mount *mnt = real_mount(path->mnt);\
-          \
           \tif (flags & ~(MNT_FORCE | MNT_DETACH | MNT_EXPIRE | UMOUNT_NOFOLLOW))\
           \t\treturn -EINVAL;\
           \tif (!may_mount())\
@@ -101,24 +95,19 @@ jobs:
           \t\treturn -EINVAL;\
           \tif (flags & MNT_FORCE && !capable(CAP_SYS_ADMIN))\
           \t\treturn -EPERM;\
-          \
           \treturn 0;\
           }\
-          \
           int path_umount(struct path *path, int flags)\
           {\
           \tstruct mount *mnt = real_mount(path->mnt);\
           \tint ret;\
-          \
           \tret = can_umount(path, flags);\
           \tif (!ret)\
           \t\tret = do_umount(mnt, flags);\
-          \
           \tdput(path->dentry);\
           \tmntput_no_expire(mnt);\
           \treturn ret;\
           }\
-
           }' fs/namespace.c
 
           printf "%s\n" "CONFIG_KSU=y" "CONFIG_KSU_MANUAL_HOOK=y" >> arch/arm64/configs/rosemary_defconfig
