@@ -6,11 +6,14 @@ jobs:
     steps:
       - name: Set up
         run: |
+          sudo apt-get update
+          sudo apt-get install -y libtinfo5
+
           curl -fsSL https://github.com/kdrag0n/proton-clang/archive/master.tar.gz | tar -xz --strip-components 1
           curl -fsSL https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/rosemary-r-oss.tar.gz | tar -xz --strip-components 1
           curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh -s main
 
-      - name: Patch kernel
+      - name: Patch
         run: |
           sed -i '/SYSCALL_DEFINE3(faccessat/{
           n
@@ -109,12 +112,12 @@ jobs:
 
           printf "%s\n" "CONFIG_KSU=y" "# CONFIG_KSU_FEATURE_ADBROOT is not set" >> arch/arm64/configs/rosemary_defconfig
 
-      - name: Build kernel image
+      - name: Build
         run: |
           make CC=bin/clang CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
           make -j "$(nproc)" CC=bin/clang CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64
 
-      - name: Upload kernel image
+      - name: Upload
         uses: actions/upload-artifact@v7
         with:
           name: kernel-image
