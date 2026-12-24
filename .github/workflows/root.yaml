@@ -21,7 +21,7 @@ jobs:
           #ifdef CONFIG_KSU\
           \textern int ksu_handle_faccessat(int*, const char __user**, int*, int*);\
           \tksu_handle_faccessat(&dfd, &filename, &mode, NULL);\
-          #endif\
+          #endif
           }' fs/open.c
 
           sed -i '/static int do_execveat_common(/{
@@ -38,7 +38,7 @@ jobs:
           \t\tksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);\
           \telse\
           \t\tksu_handle_execveat_sucompat(&fd, &filename, &argv, &envp, &flags);\
-          #endif\
+          #endif
           }' fs/exec.c
 
           sed -i '/ssize_t vfs_read(/{
@@ -49,7 +49,7 @@ jobs:
           \textern int ksu_handle_vfs_read(struct file**, char __user**, size_t*, loff_t**);\
           \tif (unlikely(ksu_vfs_read_hook))\
           \t\tksu_handle_vfs_read(&file, &buf, &count, &pos);\
-          #endif\
+          #endif
           }' fs/read_write.c
 
           sed -i '/int vfs_statx(/{
@@ -59,7 +59,7 @@ jobs:
           #ifdef CONFIG_KSU\
           \textern int ksu_handle_stat(int*, const char __user**, int*);\
           \tksu_handle_stat(&dfd, &filename, &flags);\
-          #endif\
+          #endif
           }' fs/stat.c
 
           sed -i '/void \*devpts_get_priv(/{
@@ -68,7 +68,7 @@ jobs:
           #ifdef CONFIG_KSU\
           \textern int ksu_handle_devpts(struct inode*);\
           \tksu_handle_devpts(dentry->d_inode);\
-          #endif\
+          #endif
           }' fs/devpts/inode.c
 
           sed -i '/static inline bool may_mandlock(/{
@@ -107,7 +107,7 @@ jobs:
           \tdput(path->dentry);\
           \tmntput_no_expire(mnt);\
           \treturn ret;\
-          }\
+          }
           }' fs/namespace.c
 
           printf "%s\n" "CONFIG_KSU=y" "CONFIG_KSU_MANUAL_HOOK=y" >> arch/arm64/configs/rosemary_defconfig
