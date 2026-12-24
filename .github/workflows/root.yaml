@@ -113,15 +113,8 @@ jobs:
           }' fs/namespace.c
 
           printf "%s\n" "CONFIG_KSU=y" "# CONFIG_KSU_FEATURE_ADBROOT is not set" >> arch/arm64/configs/rosemary_defconfig
-          git diff > diff.diff
 
       - name: Generate config
         run: |
           make CC=clang CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
           grep CONFIG_KSU .config
-
-      - name: Upload
-        uses: actions/upload-artifact@v7
-        with:
-          archive: false
-          path: diff.diff
