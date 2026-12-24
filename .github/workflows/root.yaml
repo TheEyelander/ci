@@ -6,7 +6,7 @@ jobs:
     steps:
       - name: Set up Proton Clang
         run: |
-          curl -fsSL https://github.com/kdrag0n/proton-clang/archive/proton-clang.tar.gz | tar -xz --strip-components 1
+          curl -fsSL https://github.com/kdrag0n/proton-clang/archive/master.tar.gz | tar -xz --strip-components 1
           printf "%s\n" "$HOME/bin" >> "$GITHUB_PATH"
 
       - name: Set up source
