@@ -9,8 +9,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends binutils-aarch64-linux-gnu
 
-          curl -fsSLO https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2ubuntu0.4_amd64.deb
-          sudo apt-get install ./libtinfo5_6.3-2ubuntu0.4_amd64.deb
+          sudo ln -s /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5
 
           curl -fsSL https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/ndk-release-r22/clang-r399163b1.tar.gz | tar -xz
           curl -fsSL https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/rosemary-r-oss.tar.gz | tar -xz --strip-components 1
@@ -117,8 +116,8 @@ jobs:
 
       - name: Build
         run: |
-          make CC=bin/clang LD=ld.lld CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
-          make -j "$(nproc)" CC=bin/clang LD=ld.lld CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64
+          make CC=bin/clang LD=bin/ld.lld CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
+          make -j "$(nproc)" CC=bin/clang LD=bin/ld.lld CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64
 
       - name: Upload
         uses: actions/upload-artifact@v7
