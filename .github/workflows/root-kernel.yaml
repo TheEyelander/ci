@@ -8,6 +8,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends binutils-aarch64-linux-gnu cpio
+
+          sudo mkdir -p /tools/build
+          sudo ln -s /usr/bin/cpio /tools/build/cpio
           sudo ln -s /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5
 
           curl -fsSL https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/ndk-release-r22/clang-r399163b1.tar.gz | tar -xz
