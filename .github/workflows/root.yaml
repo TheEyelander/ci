@@ -66,7 +66,7 @@ jobs:
 
           }' fs/stat.c
 
-          sed -i '/void *devpts_get_priv(/{
+          sed -i '/void \*devpts_get_priv(/{
           n
           a\
           #ifdef CONFIG_KSU\
