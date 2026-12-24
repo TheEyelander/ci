@@ -116,8 +116,8 @@ jobs:
 
       - name: Build
         run: |
-          make CC=bin/clang LD=bin/ld.lld CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
-          make -j "$(nproc)" CC=bin/clang LD=bin/ld.lld CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64
+          make CC=bin/clang LD=bin/ld.lld CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
+          make -j "$(nproc)" CC=bin/clang LD=bin/ld.lld CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64
 
       - name: Upload
         uses: actions/upload-artifact@v7
