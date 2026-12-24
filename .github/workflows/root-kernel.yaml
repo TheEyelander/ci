@@ -4,10 +4,10 @@ jobs:
   root-kernel:
     runs-on: ubuntu-26.04
     steps:
-      - name: Set up
+      - name: Setup
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libtinfo5
+          curl -fsSLO http://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2ubuntu0.4_amd64.deb
+          sudo apt-get install ./libtinfo5_6.3-2ubuntu0.4_amd64.deb
 
           curl -fsSL https://github.com/kdrag0n/proton-clang/archive/master.tar.gz | tar -xz --strip-components 1
           curl -fsSL https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/rosemary-r-oss.tar.gz | tar -xz --strip-components 1
