@@ -5,13 +5,10 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Set up source
-        uses: actions/checkout@v7
-        with:
-          repository: MiCode/Xiaomi_Kernel_OpenSource
-          ref: rosemary-r-oss
+        run: curl -fsSL https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/rosemary-r-oss.tar.gz | tar -xz --strip-components 1
 
       - name: Set up RKSU
-        run: curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh -s main
+        run: curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh
 
       - name: Patch required files
         run: |
@@ -21,7 +18,7 @@ jobs:
           #ifdef CONFIG_KSU\
           \textern int ksu_handle_faccessat(int*, const char __user**, int*, int*);\
           \tksu_handle_faccessat(&dfd, &filename, &mode, NULL);\
-          #endif
+          #endif\
           }' fs/open.c
 
           sed -i '/static int do_execveat_common(/{
@@ -38,7 +35,7 @@ jobs:
           \t\tksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);\
           \telse\
           \t\tksu_handle_execveat_sucompat(&fd, &filename, &argv, &envp, &flags);\
-          #endif
+          #endif\
           }' fs/exec.c
 
           sed -i '/ssize_t vfs_read(/{
@@ -49,7 +46,7 @@ jobs:
           \textern int ksu_handle_vfs_read(struct file**, char __user**, size_t*, loff_t**);\
           \tif (unlikely(ksu_vfs_read_hook))\
           \t\tksu_handle_vfs_read(&file, &buf, &count, &pos);\
-          #endif
+          #endif\
           }' fs/read_write.c
 
           sed -i '/int vfs_statx(/{
@@ -59,7 +56,7 @@ jobs:
           #ifdef CONFIG_KSU\
           \textern int ksu_handle_stat(int*, const char __user**, int*);\
           \tksu_handle_stat(&dfd, &filename, &flags);\
-          #endif
+          #endif\
           }' fs/stat.c
 
           sed -i '/void \*devpts_get_priv(/{
@@ -68,7 +65,7 @@ jobs:
           #ifdef CONFIG_KSU\
           \textern int ksu_handle_devpts(struct inode*);\
           \tksu_handle_devpts(dentry->d_inode);\
-          #endif
+          #endif\
           }' fs/devpts/inode.c
 
           sed -i '/static inline bool may_mandlock(/{
@@ -107,12 +104,22 @@ jobs:
           \tdput(path->dentry);\
           \tmntput_no_expire(mnt);\
           \treturn ret;\
-          }
+          }\
           }' fs/namespace.c
 
-          printf "%s\n" "CONFIG_KSU=y" "# CONFIG_KSU_FEATURE_ADBROOT is not set" >> arch/arm64/configs/rosemary_defconfig
+          printf "%s\n" "CONFIG_KSU=y" "CONFIG_KSU_MANUAL_HOOK=y" >> arch/arm64/configs/rosemary_defconfig
 
           git diff > diff.diff
+
+      - name: Set up Proton Clang
+        run: |
+          curl -fsSL https://github.com/kdrag0n/proton-clang | tar -xz --strip-components 1
+          printf "%s\n" "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Generate config
+        run: |
+          make ARCH=arm64 rosemary_defconfig
+          grep CONFIG_KSU .config
 
       - name: Upload
         uses: actions/upload-artifact@v7
