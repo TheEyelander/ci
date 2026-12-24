@@ -110,7 +110,7 @@ jobs:
           }
           }' fs/namespace.c
 
-          printf "%s\n" "CONFIG_KSU=y" "CONFIG_KSU_MANUAL_HOOK=y" >> arch/arm64/configs/rosemary_defconfig
+          printf "%s\n" "CONFIG_KSU=y" >> arch/arm64/configs/rosemary_defconfig
 
           git diff > diff.diff
 
