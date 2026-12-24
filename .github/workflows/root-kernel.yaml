@@ -1,21 +1,16 @@
-name: Root
+name: Root Kernel
 on: workflow_dispatch
 jobs:
-  root:
+  root-kernel:
     runs-on: ubuntu-26.04
     steps:
-      - name: Set up Proton Clang
+      - name: Set up
         run: |
           curl -fsSL https://github.com/kdrag0n/proton-clang/archive/master.tar.gz | tar -xz --strip-components 1
-          printf "%s\n" "$HOME/bin" >> "$GITHUB_PATH"
+          curl -fsSL https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/rosemary-r-oss.tar.gz | tar -xz --strip-components 1
+          curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh -s main
 
-      - name: Set up source
-        run: curl -fsSL https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/rosemary-r-oss.tar.gz | tar -xz --strip-components 1
-
-      - name: Set up RKSU
-        run: curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh
-
-      - name: Patch required files
+      - name: Patch kernel
         run: |
           sed -i '/SYSCALL_DEFINE3(faccessat/{
           n
@@ -114,7 +109,13 @@ jobs:
 
           printf "%s\n" "CONFIG_KSU=y" "# CONFIG_KSU_FEATURE_ADBROOT is not set" >> arch/arm64/configs/rosemary_defconfig
 
-      - name: Generate config
+      - name: Build kernel image
         run: |
-          make CC=clang CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
-          grep CONFIG_KSU .config
+          make CC=bin/clang CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
+          make -j "$(nproc)" CC=bin/clang CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64
+
+      - name: Upload kernel image
+        uses: actions/upload-artifact@v7
+        with:
+          name: kernel-image
+          path: arch/arm64/boot/Image*
