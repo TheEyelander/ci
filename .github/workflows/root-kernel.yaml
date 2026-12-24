@@ -6,10 +6,13 @@ jobs:
     steps:
       - name: Setup
         run: |
-          curl -fsSLO http://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2ubuntu0.4_amd64.deb
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-aarch64-linux-gnu
+
+          curl -fsSLO https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2ubuntu0.4_amd64.deb
           sudo apt-get install ./libtinfo5_6.3-2ubuntu0.4_amd64.deb
 
-          curl -fsSL https://github.com/kdrag0n/proton-clang/archive/master.tar.gz | tar -xz --strip-components 1
+          curl -fsSL https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/ndk-release-r22/clang-r399163b1.tar.gz | tar -xz
           curl -fsSL https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/rosemary-r-oss.tar.gz | tar -xz --strip-components 1
           curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh -s main
 
@@ -114,8 +117,8 @@ jobs:
 
       - name: Build
         run: |
-          make CC=bin/clang CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
-          make -j "$(nproc)" CC=bin/clang CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64
+          make CC=bin/clang LD=ld.lld CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64 rosemary_defconfig
+          make -j "$(nproc)" CC=bin/clang LD=ld.lld CROSS_COMPILE=bin/aarch64-linux-gnu- ARCH=arm64
 
       - name: Upload
         uses: actions/upload-artifact@v7
