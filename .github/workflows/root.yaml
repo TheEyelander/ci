@@ -11,7 +11,7 @@ jobs:
           ref: rosemary-r-oss
 
       - name: Set up RKSU
-        run: curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh
+        run: curl -fsSL https://raw.githubusercontent.com/rksuorg/KernelSU/main/kernel/setup.sh | sh -s main
 
       - name: Patch required files
         run: |
