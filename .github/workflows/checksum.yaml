@@ -1,4 +1,4 @@
-name: Verify File
+name: Checksum
 on:
   workflow_dispatch:
     inputs:
@@ -8,14 +8,14 @@ on:
         required: false
 
 jobs:
-  verify-file:
+  checksum:
     runs-on: ubuntu-26.04
     steps:
-      - name: Verify
+      - name: Calculate
         env:
           URL: ${{ inputs.url }}
           COOKIES: ${{ inputs.cookies }}
         run: |
           f="$(curl -fsSLOJ -w %{filename_effective} -A "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36" -b "$COOKIES" "$URL")"
-          printf "%s\n" "$(cksum -a crc32 "$f")" "$(cksum -a md5 "$f")" "$(cksum -a sha1 "$f")" "$(cksum -a sha256 "$f")" "$(cksum -a sha512 "$f")" >> "$GITHUB_STEP_SUMMARY"
+          printf "%s\n" "$(cksum -a md5 "$f")" "$(cksum -a sha256 "$f")">> "$GITHUB_STEP_SUMMARY"
           
