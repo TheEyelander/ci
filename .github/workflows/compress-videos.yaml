@@ -1,5 +1,4 @@
 name: Compress Videos
-run-name: Compress Videos (${{ inputs.max-resolution }}p)
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +17,7 @@ jobs:
         url: ${{ fromJson(inputs.urls) }}
     runs-on: ubuntu-26.04
     steps:
-      - name: Set up
+      - name: Setup
         env:
           URL: ${{ matrix.url }}
           COOKIES: ${{ inputs.cookies }}
