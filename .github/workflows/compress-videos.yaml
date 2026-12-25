@@ -6,7 +6,7 @@ on:
         required: true
       cookies:
         required: false
-      max-resolution:
+      max_resolution:
         options: [1080, 720, 480, 360, 240, 144]
         type: choice
 
@@ -29,7 +29,7 @@ jobs:
 
       - name: Compress
         env:
-          MAX_RESOLUTION: ${{ inputs.max-resolution }}
+          MAX_RESOLUTION: ${{ inputs.max_resolution }}
         run: ./ffmpeg -i "$INPUT" -c:v libx265 -c:a libopus -vf "scale='if(gt(iw, ih), -2, min(iw, $MAX_RESOLUTION)):if(gt(iw, ih), min(ih, $MAX_RESOLUTION), -2)'" -pix_fmt yuv420p10le "$OUTPUT"
 
       - name: Upload
