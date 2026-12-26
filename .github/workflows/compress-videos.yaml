@@ -3,12 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       urls:
+        description: URLs
         required: true
       cookies:
-        required: false
+        description: Cookies
       max_resolution:
-        options: [1080, 720, 480, 360, 240, 144]
+        description: Max resolution
         type: choice
+        options: [1080, 720, 480, 360, 240, 144]
 
 jobs:
   compress-videos:
