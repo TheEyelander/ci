@@ -1,0 +1,23 @@
+name: Hash File
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: URL
+        required: true
+      cookies:
+        description: Cookies
+      
+jobs:
+  hash-file:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Hash
+        env:
+          URL: ${{ inputs.url }}
+          COOKIES: ${{ inputs.cookies }}
+        run: |
+          f="$(curl -fsSLOJ -w %{filename_effective} -A "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36" -b "$COOKIES" "$URL")"
+
+          cksum -a md5 "$f"
+          cksum -a sha256 "$f"
